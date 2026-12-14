@@ -1,0 +1,41 @@
+{
+  "name": "ct-iris-prism",
+  "version": "1.4.4",
+  "type": "module",
+  "private": true,
+  "description": "黑曜棱镜 · 鸢尾紫与小龙娘。四套配色、玻璃输入框、动态像素伙伴和本机用量监测。",
+  "keywords": [
+    "codex-tweaks-package",
+    "codex-tweaks-theme"
+  ],
+  "dependencies": {},
+  "codexTweaks": {
+    "apiVersion": 3,
+    "entrypoints": {
+      "renderer": "src/index.js",
+      "node": "src/node.js"
+    },
+    "permissions": {
+      "node": {
+        "reason": "只读本机 Codex sessions 用量事件，显示上下文、缓存、配额和估算速率。仅在插件数据目录保存偏好。不联网，不写入会话。"
+      }
+    },
+    "priority": 100,
+    "packageDependencies": {},
+    "ui": {
+      "settingsSections": {
+        "apiVersion": 1,
+        "required": false,
+        "items": [
+          {
+            "id": "iris-prism",
+            "title": "黑曜棱镜",
+            "group": "personal",
+            "icon": "personalization",
+            "after": "personalization"
+          }
+        ]
+      }
+    }
+  }
+}
