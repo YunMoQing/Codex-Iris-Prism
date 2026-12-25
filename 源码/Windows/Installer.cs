@@ -11,15 +11,17 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Web.Script.Serialization;
 
 [assembly:AssemblyTitle("Iris Prism · Codex 双龙版")]
-[assembly:AssemblyVersion("1.4.4.0")]
+[assembly:AssemblyVersion("1.4.5.0")]
 [assembly:AssemblyProduct("Iris Prism for Windows")]
 
 sealed partial class IrisInstall:Form {
     static readonly string Local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     static readonly string InstallRoot=Path.Combine(Local,"IrisPrism");
-    static readonly string Target=Path.Combine(InstallRoot,"Twin144");
+    static readonly string Target=Path.Combine(InstallRoot,"Twin145");
+    const string PreviousHash="BA82A6BF0B57438897848AD1A5CC5F97E0E19C19D5C316EA2DEB1E38FBB8078E";
     static readonly string Desk=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
     static readonly string Shortcut=Path.Combine(Desk,"Codex 双龙版.lnk");
     readonly Color Ink=Color.FromArgb(245,242,253),Muted=Color.FromArgb(193,188,212),Accent=Color.FromArgb(201,183,255);
@@ -51,17 +53,17 @@ sealed partial class IrisInstall:Form {
         art.Paint+=(s,e)=>{e.Graphics.InterpolationMode=InterpolationMode.NearestNeighbor;e.Graphics.PixelOffsetMode=PixelOffsetMode.Half;
             e.Graphics.DrawImage(sprite,new Rectangle(2,9,102,44),new Rectangle(0,0,51,22),GraphicsUnit.Pixel);};
         Controls.Add(art);
-        TextAt("IRIS  PRISM     /     1.4.4                                         WINDOWS  x64",32,18,410,23,12,Accent,true);
+        TextAt("IRIS  PRISM     /     1.4.5                                         WINDOWS  x64",32,18,410,23,12,Accent,true);
         TextAt("黑曜棱镜 · 双龙版",30,42,407,48,29,Ink,true);
         TextAt("请先安装 Codex 桌面版，保存工作并从系统托盘退出 Codex。",33,100,530,25,14,Ink);
         TextAt("安装后，双击桌面「Codex 双龙版」即可加载美化。原图标保留。",33,127,530,25,14,Muted);
         TextAt("安装范围与权限",33,176,516,25,14,Accent,true);
         TextAt("此第三方皮肤使用 Codex Tweaks 的本机调试连接。内置独立 Node.js，\n用于读取本机 Codex 用量事件。首次启用时会单独请求授权。\n仅安装到当前用户目录，不设开机启动。请只安装来自可信来源的文件。",33,206,526,79,13,Muted);
-        dark.Text="同时将 Codex 外观设为深色（不改变 Windows 主题）";dark.Checked=true;
+        dark.Text="同时将 Codex 外观设为深色（默认保留当前外观）";dark.Checked=false;
         dark.ForeColor=Ink;dark.BackColor=Color.Transparent;dark.SetBounds(34,300,514,28);Controls.Add(dark);
         status.ForeColor=Muted;status.BackColor=Color.Transparent;status.SetBounds(33,337,525,30);
         status.Font=new Font("Microsoft YaHei UI",12,FontStyle.Regular,GraphicsUnit.Pixel);
-        status.Text=@"安装到 %LOCALAPPDATA%\IrisPrism\Twin144     ·     约 110 MB";
+        status.Text=@"安装到 %LOCALAPPDATA%\IrisPrism\Twin145 · 保留已安装的 1.4.4";
         Controls.Add(status);progress.SetBounds(34,371,516,5);progress.Visible=false;Controls.Add(progress);
         ButtonAt(quit,"取消",33,105,false);ButtonAt(install,"同意并安装双龙版",324,226,true);
         quit.Click+=(s,e)=>Close();install.Click+=Install;
@@ -109,16 +111,38 @@ sealed partial class IrisInstall:Form {
         Directory.CreateDirectory(Path.Combine(dir,"Host","Tweaks","packages"));
     }
     static string LinkTarget(string dir){return Path.Combine(dir,"Iris.exe");}
-    static void CheckLink(string file,string dir){
-        if(!File.Exists(file))return;
+    static bool Previous(string dir){
+        string path=LinkTarget(dir);
+        if(!File.Exists(path))return false;
+        Guard(Path.GetDirectoryName(dir));Guard(dir);Guard(path);
+        using(var sha=SHA256.Create())using(var stream=File.OpenRead(path))
+            return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","")==PreviousHash;
+    }
+    static bool CheckLink(string file,string dir){
+        if(!File.Exists(file))return false;
         Guard(file);
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic l=shell.CreateShortcut(file);
-        if(!String.Equals((string)l.TargetPath,LinkTarget(dir),StringComparison.OrdinalIgnoreCase)||(string)l.Arguments!="--open")
-            throw new IOException("已存在其他版本的「Codex 双龙版」快捷方式。原图标已保留，请勿重复安装。");
+        if((string)l.Arguments=="--open"){
+            if(String.Equals((string)l.TargetPath,LinkTarget(dir),StringComparison.OrdinalIgnoreCase))return false;
+            string old=Path.Combine(Path.GetDirectoryName(dir),"Twin144");
+            if(Path.GetFileName(dir)=="Twin145"&&String.Equals((string)l.TargetPath,LinkTarget(old),StringComparison.OrdinalIgnoreCase)&&Previous(old))return true;
+        }
+        throw new IOException("已存在其他来源的「Codex 双龙版」快捷方式。请先为它改名，原图标已保留。");
     }
     static void MakeLink(string file,string dir){
-        CheckLink(file,dir);
+        if(CheckLink(file,dir)){
+            string restore=Path.Combine(Path.GetDirectoryName(file),"Codex 双龙版 (1.4.4).lnk");
+            string temp=Path.Combine(Path.GetDirectoryName(file),"iris-"+Guid.NewGuid().ToString("N")+".lnk");
+            if(File.Exists(restore))throw new IOException("旧版回退入口已存在，请先为它改名。");
+            try{
+                MakeLink(temp,dir);
+                if(!CheckLink(file,dir))throw new IOException("原快捷方式已更改，已停止升级。");
+                File.Copy(file,restore,false);
+                File.Replace(temp,file,null);
+            }finally{if(File.Exists(temp))File.Delete(temp);}
+            return;
+        }
         if(File.Exists(file))return;
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic l=shell.CreateShortcut(file);
@@ -126,6 +150,34 @@ sealed partial class IrisInstall:Form {
         l.IconLocation=LinkTarget(dir)+",0";l.Description="启动 Codex 并加载黑曜棱镜双龙版";l.Save();
         if(!File.Exists(file))throw new IOException("桌面快捷方式创建失败。");
         CheckLink(file,dir);
+    }
+    // Never carry a host state file or an authorization over to a new build.
+    static void CopyAppearance(string old,string target){
+        string src=old,dst=target;
+        foreach(string part in new[]{"Codex Tweaks","State","NodeData","d00269d08f302136"}){
+            src=Path.Combine(src,part);dst=Path.Combine(dst,part);
+            if(!Directory.Exists(src))return;
+            Guard(src);
+        }
+        string name="iris-preferences.json",input=Path.Combine(src,name);
+        if(!File.Exists(input)||File.Exists(Path.Combine(dst,name)))return;
+        Guard(input);
+        if(new FileInfo(input).Length>8192)return;
+        var json=new JavaScriptSerializer{MaxJsonLength=8192,RecursionLimit=4};
+        Dictionary<string,object> prefs;
+        try{prefs=json.Deserialize<Dictionary<string,object>>(File.ReadAllText(input));}
+        catch(ArgumentException){return;}catch(InvalidOperationException){return;}
+        if(prefs==null)return;
+        var selected=new Dictionary<string,object>();
+        foreach(string key in new[]{"motion","pet","baby","roam","work","wallpaper","overview","hud","ripple","side","meter"})
+            if(prefs.ContainsKey(key)&&prefs[key] is bool)selected[key]=prefs[key];
+        foreach(string key in new[]{"mode","opacity","glow","size","offset"})
+            if(prefs.ContainsKey(key)&&prefs[key] is int)selected[key]=prefs[key];
+        if(selected.Count==0)return;
+        // Only run inside the fresh, isolated extraction directory.
+        Directory.CreateDirectory(dst);
+        using(var stream=new FileStream(Path.Combine(dst,name),FileMode.CreateNew,FileAccess.Write))
+        using(var writer=new StreamWriter(stream,new UTF8Encoding(false)))writer.Write(json.Serialize(selected));
     }
     static bool DarkTheme(string path){
         // Update only an unambiguous desktop setting in an existing local config.
@@ -171,6 +223,8 @@ sealed partial class IrisInstall:Form {
         string temp=Path.Combine(Path.GetDirectoryName(path),"install-"+Guid.NewGuid().ToString("N"));
         try{
             Expand(temp,report);
+            string previous=Path.Combine(Path.GetDirectoryName(path),"Twin144");
+            if(Path.GetFileName(path)=="Twin145"&&Previous(previous))CopyAppearance(previous,temp);
             Directory.Move(temp,path);
         }catch{
             if(Directory.Exists(temp)){

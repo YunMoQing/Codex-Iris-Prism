@@ -4,6 +4,22 @@ import {sheet,local} from './style.js'
 const labels=['深空黑曜','暖白画册','暖炭玄岩','白昼冷晶']
 const defaults={mode:0,opacity:98,glow:22,motion:true,pet:true,baby:true,roam:true,work:true,wallpaper:true,overview:true,hud:true,ripple:true,size:48,side:false,meter:true,offset:0}
 const range={mode:[0,4],opacity:[65,100],glow:[0,36],size:[32,92],offset:[0,80]}
+// Only presentation choices can move between machines. Leave the local meter
+// and overview switches untouched, even if a preset contains additional keys.
+const portableKeys=Object.keys(defaults).filter(k=>!['meter','overview'].includes(k))
+function presetText(prefs){
+ const appearance=Object.fromEntries(portableKeys.map(k=>[k,prefs[k]]))
+ return JSON.stringify({format:'iris-prism/1',appearance})
+}
+function readPreset(text){
+ if(!text||text.length>4096)throw Error('size')
+ const data=JSON.parse(text),obj=data?.appearance
+ if(data?.format!=='iris-prism/1'||!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('format')
+ const keys=Object.keys(obj)
+ if(!keys.length||keys.some(k=>!portableKeys.includes(k)||typeof obj[k]!==typeof defaults[k]||
+  range[k]&&(!Number.isInteger(obj[k])||obj[k]<range[k][0]||obj[k]>range[k][1])))throw Error('value')
+ return obj
+}
 function parsePrefs(obj){
  const out={...defaults}
  for(const [k,x] of Object.entries(defaults)){
@@ -44,13 +60,17 @@ export function activate({onCleanup,node,ui,preview}){
   '<div class="readout" hidden><div class="tube"><div class="vial" aria-hidden="true"><span><b class="foam"></b></span></div></div><div class="rs"><strong>上下文窗口</strong><div id="usageText"></div><div class="track"><i></i></div><div id="modelText"></div><small id="source"></small><div id="rates"><div><small></small><strong><span></span> <em>tok/s</em></strong></div><div><small>缓存命中</small><strong></strong></div></div><div id="quotaLine"></div></div></div></div>'+
   '<div id="dawn" aria-hidden="true" hidden><i></i></div>'+ 
   '<div class="box" role="dialog" aria-label="黑曜棱镜" hidden><div class="head"><div><span>✦</span>黑曜棱镜</div><button aria-label="关闭" id="close">×</button></div>'+
-  '<div class="small">鸢尾紫　/　1.4.4　/　Alt + Shift + I</div><div class="stats"></div>'+
+  '<div class="small">鸢尾紫　/　1.4.5　/　Alt + Shift + I</div><div class="stats"></div>'+
   '<div class="choices">'+labels.map((s,i)=>'<button data-m="'+i+'"><i class="dot" style="background:'+themes[i].theme.surface+'"></i>'+s+'</button>').join('')+'</div>'+
   '<label class="line">跟随系统深浅色<input type="checkbox" id="auto"></label>'+
   slider('opacity','面板不透明度')+slider('glow','输入框光晕')+para('motion','弹簧动效')+para('ripple','首页涟漪')+para('wallpaper','首页字符星尘')+((node||preview?.overview)?para('overview','首页本机用量概览'):'')+
   '<div class="sep"></div>'+para('pet','像素伙伴')+para('baby','小白龙')+para('roam','偶尔散步与结伴')+para('work','回复时的动作')+slider('size','伙伴大小')+para('side','伙伴放在左侧')+slider('offset','上移距离')+
   para('hud','输入框用量条')+(node?para('meter','读取本地用量'):'')+
-  '<div class="line"><button class="soft" id="reset">还原预设</button><button class="soft" id="duo">双龙互动</button><button class="soft" id="jump">打个招呼</button></div></div>'
+  '<div class="line"><button class="soft" id="reset">还原预设</button><button class="soft" id="duo">双龙互动</button><button class="soft" id="jump">打个招呼</button></div>'+
+  '<details id="transfer"><summary>分享外观与兼容性检查</summary>'+
+  '<p class="small" id="compat"></p><textarea id="themeCode" maxlength="4096" spellcheck="false" aria-label="外观分享码" placeholder="在这里粘贴外观分享码"></textarea>'+
+  '<div class="line"><button class="soft" id="exportLook">生成分享码</button><button class="soft" id="importLook">应用外观</button><button class="soft" disabled id="undoLook">撤销导入</button></div>'+
+  '<div class="small" role="status" id="notice">仅分享配色、界面和伙伴设置，保留本机统计选项。</div></details></div>'
  root.append(style)
  const $=s=>root.querySelector(s)
  const box=$('.box'),bar=$('#bar'),dawn=$('#dawn'),aura=$('#aura'),readout=$('.readout')
@@ -818,7 +838,27 @@ export function activate({onCleanup,node,ui,preview}){
  on(doc,'pointerleave',dim);on(window,'blur',dim)
  on($('#duo'),'click',()=>{open(false);set({pet:true,baby:true});pair.playTogether()})
  on($('#jump'),'click',()=>{open(false);say()})
- on($('#reset'),'click',()=>{set(defaults);poll()})
+ let beforeImport=null
+ const code=$('#themeCode'),notice=$('#notice'),undo=$('#undoLook')
+ on($('#reset'),'click',()=>{beforeImport=null;undo.disabled=true;set({...defaults,meter:cfg.meter,overview:cfg.overview});poll()})
+ on($('#transfer'),'toggle',()=>{
+  if(!$('#transfer').open)return
+  $('#compat').textContent='输入框'+(anchor?.isConnected?'已识别':'未识别')+' · 模型按钮'+(doc.querySelector(chipSel)?'已识别':'未识别')+'。请在聊天页检查。'
+ })
+ on($('#exportLook'),'click',()=>{
+  code.value=presetText(cfg);code.focus();code.select()
+  notice.textContent='已选中分享码，按 Ctrl + C 复制。'
+ })
+ on($('#importLook'),'click',()=>{
+  let next
+  try{next=readPreset(code.value.trim())}catch{notice.textContent='分享码格式或数值有误，已保留原设置。';return}
+  beforeImport=readPreset(presetText(cfg));set(next);undo.disabled=false
+  notice.textContent='外观已应用，可撤销本次导入。'
+ })
+ on(undo,'click',()=>{
+  if(!beforeImport)return
+  set(beforeImport);beforeImport=null;undo.disabled=true;notice.textContent='已恢复导入前的外观。'
+ })
  on($('#auto'),'change',e=>set({mode:e.target.checked?4:+mq.matches}))
  on(box,'click',e=>{const b=e.target.closest('[data-m]');if(b)set({mode:Number(b.dataset.m)})})
  on(box,'input',e=>{

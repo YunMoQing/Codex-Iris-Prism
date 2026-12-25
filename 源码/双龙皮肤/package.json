@@ -1,6 +1,6 @@
 {
   "name": "ct-iris-prism",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "type": "module",
   "private": true,
   "description": "黑曜棱镜 · 鸢尾紫与小龙娘。四套配色、玻璃输入框、动态像素伙伴和本机用量监测。",
@@ -37,5 +37,6 @@
         ]
       }
     }
-  }
+  },
+  "license": "MIT"
 }

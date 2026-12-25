@@ -29,7 +29,7 @@ sealed partial class Iris {
         string id=Str(node,"authorizationID");
         if(id.Length==0||sent||declined)return true;
         var build=Get(Get(package,"activeBuild") as Map,"record") as Map;
-        if(Str(build,"packageVersion")!="1.4.4"||Str(build,"nodeBundleFingerprint")!=NodeHash||Str(package,"id")!=Id)
+        if(Str(build,"packageVersion")!="1.4.5"||Str(build,"nodeBundleFingerprint")!=NodeHash||Str(package,"id")!=Id)
             throw new InvalidDataException("统计组件版本不匹配，已取消授权。");
         VerifyDistribution();
         asking=true;

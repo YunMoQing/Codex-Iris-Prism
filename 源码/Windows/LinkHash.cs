@@ -1,1 +1,1 @@
-sealed partial class IrisInstall { const string LauncherHash="BA82A6BF0B57438897848AD1A5CC5F97E0E19C19D5C316EA2DEB1E38FBB8078E"; }
+sealed partial class IrisInstall { const string LauncherHash="53027436CC70215EA3B92B8B665C2202E2F50487AA9268815836F4A7BA894187"; }

@@ -296,16 +296,16 @@ sealed partial class Iris : Form {
 sealed partial class Iris {
     const string NodeHash="6663724ffdf6dee05691f3ab7688dec7ae1abb271f5aaaeac17475475480777d";
     static readonly string[] Files={
-        "677b0402844fb9f02a80d252472df84663536589a6af8f6e37ae329f0c0bedb3 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/README.md",
+        "162b262b6ab5fdae00c0b08ecbc14f1ab8a180e90696aaf4f1ce4c9ff41e48f4 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/README.md",
         "7253a708590e7c5e2c10f2e3859543294e0b1e838b3dc559e6e75d9ea30ae226 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/assets.js",
         "478892b7cc950baff40c7f6225d9506644385aca7066f3e1650ac6c362fccc3c Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/companions.js",
-        "49c58de05e8cd5e394cab400f69362a3a835859ce7061c638cef0e3ead09ada1 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/index.js",
+        "53bad239f3de0374093fcba6e4abeb198aeb6db7f1b7d47e2be0774bbd7644f4 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/index.js",
         "7d2cbd1aa5b81894a39dd2df2863c3dacf7c42b83d0da30fcc27c46016c52a2b Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/node.js",
-        "b9004fc8d62b0951de99099d8c6a8a7dd61dabd39b1aa9fdd776a93aefcc675f Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/style.js",
-        "9e54c7ef3912d3d2e7f8ce836b9572a21698d8cfbfd5f685b99de2339e734523 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/package.json",
-        "9160a1a124a5ccd5893eaf0985383db960772bd689767e1d9ae0f3cc81e25801 Codex Tweaks/PackageBuilds/d00269d08f302136/builds/2f1bd4d342f1eae7fe7ba3e4886e9e4e7f009a5acd808d681085c453f2491f0d-esbuild-0.25.9-70427646/bundle.js",
-        "6663724ffdf6dee05691f3ab7688dec7ae1abb271f5aaaeac17475475480777d Codex Tweaks/PackageBuilds/d00269d08f302136/builds/2f1bd4d342f1eae7fe7ba3e4886e9e4e7f009a5acd808d681085c453f2491f0d-esbuild-0.25.9-70427646/node-bundle.cjs",
-        "35440b3fba1c9ad48cc07d7739880acf30c6c5f8486ad400664ace4b10a94f7c Codex Tweaks/PackageBuilds/d00269d08f302136/active.json",
+        "d49c962602062d9cfaba2ee7947c175c7a36d4f648f98a29d9c446cde6b25afe Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/src/style.js",
+        "1281c3c6da5d4487daeab77f163d8f8f9c65260d8386c0fa21369fa4830995a8 Codex Tweaks/Tweaks/packages/codex-tweaks-iris-prism/package.json",
+        "aca14305b069e87a76ae0d3d0f090a93c0806edd5823bd7d55fa68264898292e Codex Tweaks/PackageBuilds/d00269d08f302136/builds/f7bb793fc99591858aa947de2fb610b23f4a381d88d163b5148858c2d9ce8cee-esbuild-0.25.9-iris145/bundle.js",
+        "6663724ffdf6dee05691f3ab7688dec7ae1abb271f5aaaeac17475475480777d Codex Tweaks/PackageBuilds/d00269d08f302136/builds/f7bb793fc99591858aa947de2fb610b23f4a381d88d163b5148858c2d9ce8cee-esbuild-0.25.9-iris145/node-bundle.cjs",
+        "7b7954f789f13f5270aea2638a498baca212c78b6bfb49b922da1834cbcaf888 Codex Tweaks/PackageBuilds/d00269d08f302136/active.json",
         "24e68507bf0c4814b0761874c1de97297e8d0ca8a68b2fcdfebde6b0580f393f Host/codex-tweaks-backend.exe",
         "ba4e6d110e8c1592a1ecd390f6b05f3da124b13871a5be62b341a07a853c6c32 Runtime/node.exe",
         "21b46c69ad6e2f231f02a9e120f4ba6c8e75fef5a45637103002eab99f888ab8 Runtime/npm.cmd",

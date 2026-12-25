@@ -88,10 +88,19 @@ html[data-iris] [data-ir-contrast=dark],html[data-iris] [data-ir-contrast=dark] 
 html[data-iris] [data-ir-contrast=light],html[data-iris] [data-ir-contrast=light] :is(span,svg){color:#fffaff!important;-webkit-text-fill-color:#fffaff!important}
 html[data-iris] [data-ir-contrast] svg [fill]:not([fill=none]):not([fill^=url]){fill:currentColor}
 html[data-iris] :is(.sidebar-navigation,.app-shell-left-panel,[data-sidebar-navigation-root]){
- background-color:var(--ir-sidebar)!important;
- background-image:radial-gradient(ellipse 130% 40% at 15% 0%,var(--ir-sheen),transparent 95%)!important;
- color:var(--ir-ink);
+ --wallpaper-sidebar-text:var(--ir-ink);
+ --app-shell-sidebar-docked-background:var(--ir-sidebar)!important;
+ --color-text:var(--ir-ink)!important;
+ background:var(--ir-sidebar)!important;color:var(--ir-ink);
+ scrollbar-color:color-mix(in srgb,var(--ir-ink) 32%,var(--ir-sidebar)) transparent;
 }
+/* Paint the tint once. Fade to the list's opaque fill before the scroll boundary. */
+html[data-iris] :is(.sidebar-navigation,.app-shell-left-panel,[data-sidebar-navigation-root]):not(:is(.sidebar-navigation,.app-shell-left-panel,[data-sidebar-navigation-root]) *){
+ background-image:radial-gradient(ellipse 115% 96px at 15% 0%,color-mix(in srgb,var(--ir-accent) 9%,transparent),transparent 98%)!important}
+html[data-iris] :is(.sidebar-navigation,.app-shell-left-panel,[data-sidebar-navigation-root]) :is(.sidebar-navigation,[data-sidebar-navigation-root]){
+ background:transparent!important}
+html[data-iris] :is(.sidebar-navigation,.app-shell-left-panel,[data-sidebar-navigation-root]) :is(.overflow-y-auto,.overflow-auto,[data-radix-scroll-area-viewport]){
+ scrollbar-color:inherit!important}
 
 /* Only the outer interactive destination owns the selected surface. */
 html[data-iris] :is([data-sidebar-navigation-root],.app-shell-left-panel,.sidebar-navigation) :is([data-sidebar-cycle-item],.sidebar-item,[data-sidebar-project-destination]){
@@ -100,7 +109,8 @@ html[data-iris] :is([data-sidebar-navigation-root],.app-shell-left-panel,.sideba
  background-color:var(--ir-wash)!important}
 html[data-iris] :is([data-sidebar-navigation-root],.app-shell-left-panel,.sidebar-navigation) :is([data-sidebar-cycle-item],.sidebar-item,[data-sidebar-project-destination],[data-app-action-sidebar-thread-row]):is([aria-current=page],[aria-selected=true],[aria-pressed=true],[data-app-action-sidebar-thread-active=true],[data-active=true],[data-sidebar-active-conversation=true] *,[data-app-action-sidebar-thread-active=true] *):not(:is(.sidebar-item,[data-sidebar-cycle-item],[data-sidebar-project-destination]) *):not([data-app-action-sidebar-thread-row]:has([data-sidebar-cycle-item],.sidebar-item):not(.sidebar-item,[data-sidebar-cycle-item])){
  background:linear-gradient(110deg,var(--ir-wash) 34%,var(--ir-sheen),var(--ir-wash) 68%) 0% center/270% 100%,var(--ir-panel)!important;
- color:var(--ir-ink)!important;box-shadow:inset 2px 0 var(--ir-link)!important;border-radius:9px!important;animation:ir-nav var(--ir-nav-duration,0s) ease-out forwards}
+ color:var(--ir-ink)!important;box-shadow:inset 2px 0 var(--ir-link)!important;border-radius:9px!important;animation:ir-nav var(--ir-nav-duration,0s) ease-out forwards;
+ transition-property:box-shadow!important}
 html[data-iris] :is([data-sidebar-navigation-root],.app-shell-left-panel,.sidebar-navigation) :is(.sidebar-item,[data-sidebar-cycle-item]) :is(.sidebar-item,[data-sidebar-cycle-item],[data-app-action-sidebar-thread-title],[data-app-action-sidebar-thread-active=true]):not(:focus-visible){
  background:transparent!important;box-shadow:none!important;animation:none!important;translate:none}
 html[data-iris] [data-sidebar-navigation-root] :is([data-sidebar-project-kind],.sidebar-item-icon:has(svg)){color:var(--ir-link);transition:transform var(--ir-time) var(--ir-spring)}
@@ -118,9 +128,20 @@ html[data-iris] :is([data-sidebar-navigation-root],.app-shell-left-panel,[data-s
 html[data-iris] :is([data-sidebar-indicator=unread],[data-sidebar-section-status],[data-app-action-sidebar-thread-row]) [class~="bg-text-accent/18"]:has(.sr-only){
  color:var(--ir-mint)!important;background:color-mix(in srgb,var(--ir-mint) 13%,var(--ir-panel))!important}
 @keyframes ir-nav{to{background-position:100% center}}
+/* Codex sets a separate foreground on Markdown, mentions and code. Scope the
+   pair to the bubble so attachments and adjacent assistant messages keep theirs. */
 html[data-iris] :is([data-user-message-bubble],.bg-user-message){
+ --color-background-user-message:var(--ir-panel)!important;
+ --color-text-user-message:var(--ir-ink)!important;
+ --user-message-background-luminance:initial!important;
  background:linear-gradient(120deg,var(--ir-wash),transparent),var(--ir-panel)!important;
- color:var(--ir-ink)!important;box-shadow:inset 0 0 0 1px var(--ir-line),inset 0 1px 0 #ffffff13;border-radius:16px 16px 5px 16px!important}
+ color:var(--ir-ink)!important;-webkit-text-fill-color:currentColor;
+ box-shadow:inset 0 0 0 1px var(--ir-line),inset 0 1px 0 #ffffff13;border-radius:16px 16px 5px 16px!important}
+html[data-iris] :is([data-user-message-bubble],.bg-user-message) :is([data-markdown-text-tone=user-message],.text-user-message){
+ --color-text-user-message:var(--ir-ink)!important;
+ color:var(--ir-ink)!important;-webkit-text-fill-color:currentColor!important}
+html[data-iris] :is([data-user-message-bubble],.bg-user-message) :is(a[href],[role=link]){
+ color:var(--ir-link)!important;text-decoration:underline;text-underline-offset:3px}
 html[data-iris] :is(.iris-editor,[class*="ComposerSurface-"]:not([class*="AnimateComposerSurface-"]),.composer-surface-chrome:not(:has([class*="ComposerSurface-"]))){
  --composer-layout-surface-fill:var(--ir-frost);--composer-border-radius:12px;
  background:linear-gradient(163deg,var(--ir-sub),transparent 80%),var(--ir-frost)!important;
@@ -227,29 +248,43 @@ html[data-iris] [data-ir-chip][data-ir-burst] [class*="ModelPickerTriggerModelGr
    menu lives outside the shell header. Tabs and actions keep their own input. */
 html[data-iris][data-codex-window-type=electron] :is(
  .h-toolbar-sm[class~="[-webkit-app-region:drag]"],.h-toolbar-sm:has(>[role=menubar]),
+ [class~="h-(--app-shell-application-menu-height)"][class~="[-webkit-app-region:drag]"],
  header[data-app-shell-titlebar=true][data-app-shell-application-menu-bar=true]:not([data-app-shell-tab-row=true])
 ){-webkit-app-region:drag!important}
 html[data-iris][data-codex-window-type=electron] :is(
  .h-toolbar-sm[class~="[-webkit-app-region:drag]"],.h-toolbar-sm:has(>[role=menubar]),
+ [class~="h-(--app-shell-application-menu-height)"][class~="[-webkit-app-region:drag]"],
  header[data-app-shell-titlebar=true][data-app-shell-application-menu-bar=true]
 ) :is(button,a,input,select,textarea,[contenteditable=true],[role=menubar],[role=menu],[role=menuitem],[role=button],[role=tab],[role=tablist],[role=slider],[role=separator],[draggable=true],[aria-haspopup],[data-app-shell-tab-strip-controller],.no-drag){
  -webkit-app-region:no-drag!important}
-/* When the skin differs from the native theme, match the entire Windows
-   application menu to the native symbols, without a patch under the buttons. */
+/* The menu flag on the conversation header describes the row ABOVE it.
+   Only the actual Windows menu needs contrast with native caption glyphs. */
 @media(prefers-color-scheme:dark){
- html:is([data-iris="1"],[data-iris="3"])[data-codex-window-type=electron] header[data-app-shell-application-menu-bar=true]{
-   --ir-title-bg:#101014;--ir-title-ink:#ececf2}
+ html[data-iris="1"]{--ir-menu-bg:#716863;--ir-menu-ink:#fffefa}
+ html[data-iris="3"]{--ir-menu-bg:#5d687e;--ir-menu-ink:#fff}
 }
 @media(prefers-color-scheme:light){
- html:is([data-iris="0"],[data-iris="2"])[data-codex-window-type=electron] header[data-app-shell-application-menu-bar=true]{
-   --ir-title-bg:#eeedf2;--ir-title-ink:#292933}
+ html[data-iris="0"]{--ir-menu-bg:#afadc0;--ir-menu-ink:#16141f}
+ html[data-iris="2"]{--ir-menu-bg:#bbb2a6;--ir-menu-ink:#201914}
 }
+html[data-iris][data-codex-window-type=electron] :is(
+ .h-toolbar-sm[class~="[-webkit-app-region:drag]"],.h-toolbar-sm:has(>[role=menubar]),
+ [class~="h-(--app-shell-application-menu-height)"][class~="[-webkit-app-region:drag]"]
+){
+ --app-color-background-application-menu:var(--ir-menu-bg,var(--ir-sidebar))!important;
+ --app-color-foreground-application-menu:var(--ir-menu-ink,var(--ir-ink))!important;
+ --color-text:var(--ir-menu-ink,var(--ir-ink))!important;
+ --color-text-secondary:var(--color-text)!important;
+ background:var(--ir-menu-bg,var(--ir-sidebar))!important;color:var(--color-text)!important}
+html[data-iris][data-codex-window-type=electron] :is(.h-toolbar-sm,[class~="h-(--app-shell-application-menu-height)"]):has([role=menubar]) :is(button,[role=menuitem]):not([role=menu] *,[role=dialog] *){
+ color:var(--ir-menu-ink,var(--ir-ink))!important}
 html[data-iris][data-codex-window-type=electron] header[data-app-shell-application-menu-bar=true]{
- --app-color-background-application-menu:var(--ir-title-bg,var(--ir-sidebar))!important;
- --app-color-foreground-application-menu:var(--ir-title-ink,var(--ir-ink))!important;
- background:var(--ir-title-bg,var(--ir-sidebar))!important;color:var(--ir-title-ink,var(--ir-ink))!important}
+ --app-color-background-application-menu:var(--ir-bg)!important;
+ --app-color-foreground-application-menu:var(--ir-ink)!important;
+ --color-text:var(--ir-ink)!important;
+ background:var(--ir-bg)!important;color:var(--ir-ink)!important}
 html[data-iris][data-codex-window-type=electron] header[data-app-shell-application-menu-bar=true] :is(button,[role=menuitem]):not([role=menu] *,[role=dialog] *){
- color:var(--ir-title-ink,var(--ir-ink))!important}
+ color:var(--ir-ink)!important}
 html[data-iris] [data-ir-tip-shift]{translate:0 var(--ir-tip-shift)!important}
 html[data-iris] [data-composer-input]{caret-color:var(--ir-accent)}
 html[data-iris] [data-composer-input] :is(p,div){caret-color:inherit}
@@ -305,7 +340,7 @@ export const local=`
 *{box-sizing:border-box}
 button,input,select{font:inherit;color:inherit;accent-color:var(--ir-accent)}
 button,select{cursor:pointer;border:0;background:none;padding:0}
-button{transition:background .2s,transform var(--ir-time) var(--ir-spring)}
+button{transition:transform var(--ir-time) var(--ir-spring)}
 button:hover{background-color:var(--ir-sub)}
 button:active{transform:scale(.96)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ir-accent);outline-offset:2px}
@@ -489,6 +524,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .choices button[aria-pressed=true]{border-color:var(--ir-accent);background:var(--ir-wash)}
 .dot{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #80808066;box-shadow:inset -5px -4px 0 #a58af886}
 .line select,.soft{border-radius:7px;background:var(--ir-sub);border:1px solid var(--ir-line);padding:4px 8px;font-size:12px}
+#transfer{margin-top:8px;border-top:1px solid var(--ir-line);padding-top:12px}
+#transfer summary{cursor:pointer;color:var(--ir-link);font-weight:600}
+#transfer textarea{width:100%;height:66px;resize:vertical;border:1px solid var(--ir-line);border-radius:9px;padding:7px;background:var(--ir-bg);color:var(--ir-ink);font:12px/1.45 Consolas,monospace}
+#transfer textarea:focus{outline:2px solid var(--ir-link)}
+#transfer .soft:disabled{color:var(--ir-muted);cursor:default}
+#transfer .small{white-space:normal}
 option{background:var(--ir-panel);color:var(--ir-ink)}
 input[type=range]{width:122px;margin:0}output{width:38px;text-align:right;display:inline-block;margin-left:6px;color:var(--ir-muted);font-size:12px}
 input[type=checkbox]{cursor:pointer;appearance:none;border-radius:14px;background:var(--ir-line);position:relative;width:33px;height:19px;margin:0}
