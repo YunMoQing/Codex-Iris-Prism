@@ -1,56 +1,73 @@
 # 黑曜 Codex 双龙版
 
-给 Windows 版 Codex 加一对会散步的像素龙、四套深浅主题和一个能看懂的上下文仪表。
+[English](README.en.md)　·　[更新日志](CHANGELOG.md) · [维护计划](ROADMAP.md)　·　[反馈问题](https://github.com/YunMoQing/Codex-Iris-Prism/issues/new/choose)　·　[参与开发](CONTRIBUTING.md)
 
-**Windows 10 / 11 x64**　·　**v1.4.4**　·　**非官方桌面皮肤**
+给 Windows 版 Codex 换一套你喜欢的配色。输入框旁的龙娘和小白龙会散步、打盹，回复时还会敲键盘和吐火。把鼠标悬停在用量条上，就能看到上下文还剩多少。
 
-## 下载
+**[下载 Windows x64 安装程序](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/IrisPrism-1.4.5-Win-x64.exe)**　·　[完整 ZIP](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/IrisPrism-1.4.5-Share.zip)　·　[校验值](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/SHA256SUMS.txt)
 
-打开 [Releases（发行版）](https://github.com/YunMoQing/Codex-Iris-Prism/releases)，找到 **v1.4.4** 并展开 **Assets**。以下两个文件任选一个即可。
+Windows 10 / 11 x64　·　v1.4.5　·　非官方皮肤　·　[MIT](LICENSE)
 
-| 文件 | 适合谁 |
-| --- | --- |
-| `IrisPrism-1.4.4-Win-x64.exe` | 直接双击安装，已包含运行环境 |
-| `IrisPrism-1.4.4-Share.zip` | 交给能操作本机的 AI 协助安装，含同一个安装程序、说明和源码 |
+> **v1.4.5** 修复浅色消息白字、会话标题黑条和侧栏色块。现在可以用分享码交换外观，也可以从独立版 v1.4.4 升级并保留旧入口。[查看本次更新](https://github.com/YunMoQing/Codex-Iris-Prism/releases/tag/v1.4.5)
 
-GitHub 自动生成的 **Source code** 压缩包只含仓库文件。需要安装程序时请下载上面带有 IrisPrism 名称的文件。
-
-## 预览
-
-![小龙娘与小白龙、模型胶囊和推理强度](images/model.png)
-
-拖起小龙再松手，可以换位置或轻轻抛起。鼠标沿输入框移动时边缘会亮起，切换推理强度时滑块有不同的光效。
-
-![上下文试管、缓存命中率、估算速度和剩余额度](images/usage.png)
-
-把鼠标移到用量条上查看详情。图中是离线演示数据。真实统计取决于本机记录，速率为估算值。无法匹配当前会话时会标记为「最近活跃」。皮肤不会增加额度、开放模型或改变推理速度。
+![白昼冷晶主题，包含浅色消息气泡、侧栏和像素伙伴](images/daylight.png)
 
 ## 第一次使用
 
-1. 先安装并打开过一次 Codex 桌面版。保存工作，从系统托盘退出 Codex 和其他 Tweaks 启动器。
-2. 安装程序未签名，请确认来源可信后再运行。可对照发行版的 `SHA256SUMS.txt` 检查文件是否一致。安装界面默认勾选同步 Codex 深色外观，可取消。
-3. 确认安装后，启动器会打开 Codex。首次启用完整版时，请亲自阅读并决定是否允许本机统计。拒绝会停止本次美化启动器。
-4. 以后从桌面 **Codex 双龙版** 打开。原版入口保留，从原版入口启动不保证加载皮肤。
-5. 右键像素龙或按 **Alt + Shift + I** 调整主题、位置和动效。
+1. 先安装并启动过 Windows 版 Codex。保存工作，从系统托盘退出 Codex 和其他 Tweaks 启动器。
+2. 上方两个包任选一个。EXE 可直接安装，ZIP 解压后包含相同的 EXE、[AI 安装说明](AI安装说明.md)和源码。GitHub 自动生成的 Source code 只含仓库文件。
+3. 安装程序尚未数字签名。请核对下载来源与校验值，再决定是否运行。默认保留 Codex 当前外观，深色同步可选。
+4. 安装后启动器会请求本机统计权限。请阅读提示后自行决定。拒绝授权会关闭本次双龙启动器，Codex 保持打开。
+5. 日常双击桌面 **Codex 双龙版**。原版图标仍保留。按 **Alt + Shift + I** 或右键像素龙打开设置。
 
-如果选择 ZIP，请完整解压。可以告诉能操作这台电脑的 AI「请按 AI安装说明.md 帮我安装双龙版，保留原版入口，权限由我确认。」
+<details><summary>如何核对下载文件</summary>
 
-## 本机权限与兼容性
+在下载目录打开 PowerShell，运行下面的命令，将输出与同一发行版的 [SHA256SUMS.txt](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/SHA256SUMS.txt) 对照。若下载 ZIP，请替换文件名。
 
-本项目使用第三方 Codex Tweaks 3.5.13 的本机调试连接加载界面，并包含独立的 Node.js 24.21.0 运行环境。程序以当前用户权限运行。授权后，双龙统计组件读取本机 Codex 会话文件中的用量事件，并在本机保存皮肤偏好。该组件不会上传会话和用量记录。
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\IrisPrism-1.4.5-Win-x64.exe
+```
 
-适配基准为 Windows Codex 26.1209.5187.0。已做临时目录安装测试及离线界面测试，尚未在另一台实体电脑上验证。客户端更新后部分样式可能需要调整。反馈问题时请说明 Windows 和 Codex 版本，截图请先遮住个人信息。
+文件校验仅用于比对内容。若来源不明、校验不符或系统阻止运行，请停止安装。
 
-## 停用与卸载
+</details>
 
-在系统托盘打开双龙管理窗口，选择「停用双龙」，退出启动器和 Codex，再从原版入口启动。若同步了深色外观，可在 Codex 外观设置中调回原来的颜色。
+## 换主题，带走你的设置
 
-卸载独立版时，退出两个程序，删除桌面「Codex 双龙版」快捷方式和 `%LOCALAPPDATA%\IrisPrism\Twin144` 安装目录。请保留自己的 `.codex` 目录。
+打开设置，在深空黑曜、暖白画册、暖炭玄岩、白昼冷晶之间切换。启用「跟随系统深浅色」后，系统会在深空黑曜和暖白画册之间切换。
 
-## 项目文件
+| 深空黑曜 | 暖白画册 |
+| --- | --- |
+| ![深空黑曜](images/night.png) | ![暖白画册](images/album.png) |
+| **暖炭玄岩** | **白昼冷晶** |
+| ![暖炭玄岩](images/coal.png) | ![白昼冷晶](images/daylight.png) |
 
-- `源码` 包含双龙皮肤、Windows 安装程序和启动器的源码，供审阅。预编译运行环境和第三方后端随发行版提供。
-- `Licenses` 收录 Codex Tweaks、Node.js 与 npm 的第三方许可，分别适用于相应组件。
+展开「分享外观与兼容性检查」，点击「生成分享码」，按 Ctrl + C 复制。接收方粘贴后点击「应用外观」，可撤销最近一次导入。分享码只含界面和伙伴设置。读取本地用量、首页用量概览、登录信息与会话均不会随分享码传递。
 
-本项目不包含 Codex 客户端，与 OpenAI 无隶属关系。
+## 输入框旁的小工具
 
+![模型胶囊与推理强度](images/model.png)
+
+- 拖动伙伴可以换位置，松手可以抛起。原生菜单展开时，伙伴留在菜单后面。
+- 鼠标经过输入框时边框随光点移动。推理强度滑块沿用客户端提供的档位。皮肤不会开放新模型、提升额度或改变运行速度。
+- 新聊天页可看本机用量概览。已有会话中，悬停用量条可以查看上下文、缓存与剩余额度。
+
+![上下文试管和本机统计示例](images/usage.png)
+
+图片来自离线示例。速率根据相邻用量记录估算，包含等待与工具耗时。缓存命中率按累计缓存输入量除以累计输入量计算。实际窗口上限由日志提供。「最近活跃」可能对应另一条会话。缺少数据时部分指标不会出现。
+
+## 升级、回退和停用
+
+- **从 1.4.4 升级**　先退出旧启动器和 Codex，再运行新安装包。识别到原版独立安装目录后，首次安装会迁移偏好和统计开关，授权仍需重新确认。原快捷方式匹配时会留一份「Codex 双龙版 (1.4.4)」作为回退入口。其他同名快捷方式不会被覆盖。
+- **回退**　先退出新版启动器和 Codex，再打开旧版入口。请勿同时运行两套启动器。
+- **停用**　在托盘打开管理窗口，停用双龙并退出启动器及 Codex，随后从原版图标进入。若曾同步深色外观，可在 Codex 设置中调回。
+- **卸载新版**　退出后移除新版桌面快捷方式和 `%LOCALAPPDATA%\IrisPrism\Twin145`。不要删除个人 `.codex` 目录。旧版独立保存在 `Twin144`。
+- **更新**　从 [Releases](https://github.com/YunMoQing/Codex-Iris-Prism/releases/latest) 获取正式版。可在仓库右上角 Watch 的 Custom 中订阅 Releases。
+
+## 权限、兼容性和许可
+
+独立版用 Codex Tweaks 3.5.13 的本机调试连接加载皮肤，包含独立的 Node.js 24.21.0。获准后统计组件从本机 Codex 会话文件提取 `token_count` 事件，用于估算用量，并将偏好保存在本机。统计组件不会上传日志。详见 [数据说明](PRIVACY.md)。
+
+界面选择器参考 Windows 客户端 26.1218.6710.0。可在聊天页展开「分享外观与兼容性检查」，查看输入框和模型按钮是否被识别。检测结果取决于当前页面。已通过隔离安装及离线界面测试，其他设备和未来客户端版本可能有差异。
+
+本项目与 OpenAI 无隶属关系，不含 Codex 客户端。项目原创代码采用 [MIT 许可](LICENSE)。感谢 [Codex Tweaks](https://github.com/codex-tweaks/codex-tweaks) 和 [Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) 提供工具与设计灵感。第三方组件分别遵循 [Licenses](Licenses/) 中的许可。

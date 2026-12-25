@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+*.jsonl
+iris-preferences.json
+*.lnk
+*.exe
+*.zip
+.DS_Store
+Thumbs.db
