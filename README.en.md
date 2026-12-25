@@ -2,11 +2,17 @@
 
 [简体中文](README.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md)
 
+**v1.4.5 · Light themes refreshed**
+
+Warm White and Cool Daylight now keep text legible on attached messages. The conversation header matches the page and the sidebar tint fades smoothly into the list.
+
+![Warm White and Cool Daylight side by side](images/light-145.png)
+
 A community skin for Codex on Windows 10 / 11 x64. Choose one of four palettes, move two pixel dragons around the composer, and check context usage without leaving the conversation. The interface is in Chinese.
 
 **[Download v1.4.5 for Windows x64](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/IrisPrism-1.4.5-Win-x64.exe)** · [ZIP with installer and source](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/IrisPrism-1.4.5-Share.zip) · [SHA-256 checksums](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/SHA256SUMS.txt)
 
-![Light theme with an attachment, sidebar and two pixel companions](images/daylight.png)
+[View Warm White](images/album.png) · [View Cool Daylight](images/daylight.png)
 
 ### Install or upgrade
 

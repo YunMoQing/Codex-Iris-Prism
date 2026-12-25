@@ -2,15 +2,17 @@
 
 [English](README.en.md)　·　[更新日志](CHANGELOG.md) · [维护计划](ROADMAP.md)　·　[反馈问题](https://github.com/YunMoQing/Codex-Iris-Prism/issues/new/choose)　·　[参与开发](CONTRIBUTING.md)
 
-给 Windows 版 Codex 换一套你喜欢的配色。输入框旁的龙娘和小白龙会散步、打盹，回复时还会敲键盘和吐火。把鼠标悬停在用量条上，就能看到上下文还剩多少。
+**v1.4.5 · 浅色主题更新**　[暖白画册](images/album.png) 的米白像一页书纸，[白昼冷晶](images/daylight.png) 则带一点冷蓝。这次把两套主题的消息文字、会话标题和侧栏一起重新调了色。
+
+![暖白画册和白昼冷晶并排预览](images/light-145.png)
 
 **[下载 Windows x64 安装程序](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/IrisPrism-1.4.5-Win-x64.exe)**　·　[完整 ZIP](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/IrisPrism-1.4.5-Share.zip)　·　[校验值](https://github.com/YunMoQing/Codex-Iris-Prism/releases/download/v1.4.5/SHA256SUMS.txt)
 
 Windows 10 / 11 x64　·　v1.4.5　·　非官方皮肤　·　[MIT](LICENSE)
 
-> **v1.4.5** 修复浅色消息白字、会话标题黑条和侧栏色块。现在可以用分享码交换外观，也可以从独立版 v1.4.4 升级并保留旧入口。[查看本次更新](https://github.com/YunMoQing/Codex-Iris-Prism/releases/tag/v1.4.5)
+带附件的消息也能看清，浅色对话顶部的黑条已移除，侧栏渐变平滑过渡到列表。喜欢现在的配色和伙伴搭配，可以按 **Alt + Shift + I** 生成分享码。[查看完整公告](https://github.com/YunMoQing/Codex-Iris-Prism/releases/tag/v1.4.5)
 
-![白昼冷晶主题，包含浅色消息气泡、侧栏和像素伙伴](images/daylight.png)
+这是 Windows 版 Codex 的桌面皮肤。输入框边的龙娘和小白龙会散步、打盹，回复时还会敲键盘和吐火。悬停用量条，查看上下文、缓存和剩余额度。
 
 ## 第一次使用
 
